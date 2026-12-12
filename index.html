@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>G.ONG | Creative Developer Portfolio</title>
+    <meta name="description" content="G.ONG의 개인 포트폴리오입니다. 아이디어를 현실로 만드는 여정을 소개합니다.">
+
+    <meta name="theme-color" content="#09090d">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#home" class="logo">✦ G.ONG<span>.</span></a>
+
+        <nav class="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#skills">GitHub</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="https://github.com/yuu7708"
+                class="github-btn"
+                target="_blank"
+                rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+            <button class="theme-toggle" id="themeToggle"
+                aria-label="다크 모드 전환">☾</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="hero-label">WELCOME TO MY PORTFOLIO</p>
+
+                <h1 class="hero-logo">
+                    G.ONG
+                </h1>
+
+                <h2 class="hero-tagline">
+                    Building Ideas Into <span>Reality.</span>
+                </h2>
+
+                <p class="hero-description">
+                    새로운 아이디어를 탐구하고,<br>
+                    기술로 가능성을 현실로 만들어 갑니다.
+                </p>
+
+                <a href="#projects" class="primary-btn">
+                    Explore My Work <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="hero-cats">
+                    <img
+                     class="hero-cats-image"
+                     src="images/hero-cats-reference.png"
+                     alt="샴고양이와 러시안블루"
+                 />
+               </div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>CREATIVE · CURIOUS · CONSTANTLY GROWING</span>
+                <a href="#about">SCROLL TO EXPLORE ↓</a>
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section projects" id="projects">
+
+            <div class="projects-heading">
+                <div>
+                    <p class="section-label">✦ 02 — SELECTED PROJECTS</p>
+                    <h2>Selected <span>Works.</span></h2>
+                </div>
+
+                <div class="project-controls">
+                    <span class="project-counter">
+                        <span id="projectCurrent">01</span>
+                        <span class="counter-divider">/</span>
+                        05
+                    </span>
+
+                    <button type="button" class="project-arrow"
+                        id="projectPrev" aria-label="이전 프로젝트">
+                        ←
+                    </button>
+
+                    <button type="button" class="project-arrow"
+                        id="projectNext" aria-label="다음 프로젝트">
+                        →
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-track" id="projectTrack">
+
+                <article class="project-card">
+                    <div class="project-image mission-one">
+                        <span>01</span>
+                    </div>
+                    <p class="project-category">TRAINING PROJECT</p>
+                    <h3>Mission 1 · Web</h3>
+                    <p>Docker를 활용해 웹페이지를 만들고 컨테이너 실행 및 웹 서비스 배포를 경험한 프로젝트입니다.</p>
+                    <div class="project-tags">HTML · Docker · GitHub</div>
+                    <a class="project-link"
+                        href="https://github.com/yuu7708/Mission1-Web"
+                        target="_blank" rel="noopener noreferrer">
+                        View Project ↗
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image mission-two">
+                        <span>02</span>
+                    </div>
+                    <p class="project-category">TRAINING PROJECT</p>
+                    <h3>Animal Quiz Game</h3>
+                    <p>Python과 객체지향 프로그래밍을 활용해 직접 구현한 게임 프로그램입니다.</p>
+                    <div class="project-tags">Python · OOP · JSON</div>
+                    <a class="project-link"
+                        href="https://github.com/yuu7708/Mission2-Animal-Quiz"
+                        target="_blank" rel="noopener noreferrer">
+                        View Project ↗
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image mission-three">
+                        <span>03</span>
+                    </div>
+                    <p class="project-category">TRAINING PROJECT</p>
+                    <h3>Mini NPU Simulator</h3>
+                    <p>MAC 연산을 활용해 패턴을 비교하고 성능을 측정하는 프로그램입니다.</p>
+                    <div class="project-tags">Python · MAC · JSON</div>
+                    <a class="project-link"
+                        href="https://github.com/yuu7708/Mission3-Mini-NPU"
+                        target="_blank" rel="noopener noreferrer">
+                        View Project ↗
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image healthcare">
+                        <span>04</span>
+                    </div>
+                    <p class="project-category">TERM PROJECT</p>
+                    <h3>AI Healthcare</h3>
+                    <p>청각장애인의 병원 진료 중 의사소통부터 진료 후 건강관리까지 지원하는 AI 의료 소통 서비스 기획입니다.</p>
+                    <div class="project-tags">AI · RAG · NER · Healthcare</div>
+                    <span class="project-link project-info">
+                        Project Overview
+                    </span>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image portfolio-project">
+                        <span>05</span>
+                    </div>
+                    <p class="project-category">PERSONAL PROJECT</p>
+                    <h3>G.ONG Portfolio</h3>
+                    <p>HTML, CSS, JavaScript를 활용해 반응형 개인 포트폴리오 웹사이트를 직접 기획하고 제작한 프로젝트입니다.</p>
+                    <div class="project-tags">HTML · CSS · JavaScript</div>
+                    <span class="project-link project-info">
+                        Personal Project
+                    </span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ABOUT + SKILLS -->
+        <div class="about-skills-layout">
+
+            <!-- ABOUT -->
+            <section class="section about" id="about">
+                <p class="section-label">✦ 01 — ABOUT ME</p>
+
+                <h2>
+                    Curiosity Builds<br>
+                    <span>Possibility.</span>
+                </h2>
+
+                <p class="section-description">
+                    안녕하세요! G.ONG입니다.<br>
+                    코드를 통해 더 나은 세상을 꿈꾸는 개발자입니다.<br>
+                    배우고 도전하며, 작은 아이디어를 하나씩 현실로 만들어 갑니다.
+                </p>
+            </section>
+
+            
+<!-- SKILLS + GITHUB -->
+<section class="section skills" id="skills">
+    <p class="section-label">✦ 03 — WHAT I USE</p>
+
+    <h2>My <span>Skills.</span></h2>
+
+    
+<div class="skill-list">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Python</span>
+    <span>Git</span>
+    <span>GitHub</span>
+    <span>Docker</span>
+    <span>JSON</span>
+    <span>AI</span>
+    <span>RAG</span>
+</div>
+
+
+    
+<div class="skills-github">
+    <p class="section-label">✦ CODE &amp; CONTRIBUTION</p>
+    <h3>GitHub <span>Projects.</span></h3>
+    <p>제가 직접 만들고 배운 프로젝트들을 확인해 보세요.</p>
+
+    <!-- PROJECT FILTERS -->
+    <div class="project-filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="web">Web</button>
+        <button type="button" class="filter-btn" data-filter="python">Python</button>
+        <button type="button" class="filter-btn" data-filter="docker">Docker</button>
+    </div>
+
+    <div id="github-repos" class="github-repos">
+        <!-- GitHub 저장소 정보가 JavaScript로 표시될 영역 -->
+    </div>
+
+    <a href="https://github.com/yuu7708"
+        target="_blank"
+        rel="noopener noreferrer">
+        Visit GitHub ↗
+    </a>
+</div>
+
+</section>
+
+</div>
+</main>
+
+
+        <!-- CONTACT -->
+        <section class="section contact" id="contact">
+            <p class="section-label">05 — LET'S CONNECT</p>
+
+            <h2>
+                Have an Idea?<br>
+                <span>Let's Talk.</span>
+            </h2>
+
+            <p>새로운 아이디어와 협업에 언제나 열려 있습니다.</p>
+
+            <form class="contact-form"
+                action="https://formspree.io/f/xgayopkb"
+                method="POST">
+
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Your name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Your email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message"
+                    placeholder="Your message" required></textarea>
+
+                <button type="submit">Send Message ↗</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="footer-logo">G.ONG<span>.</span></a>
+        <p>Always Growing, Always Creating.</p>
+        <p class="copyright">© 2026 G.ONG. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-top" id="scrollTop"
+        aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>
