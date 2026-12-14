@@ -26,7 +26,7 @@
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
-            <a href="#skills">GitHub</a>
+            <a href="#github">GitHub</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -46,6 +46,7 @@
 
         <!-- HERO -->
         <section class="hero" id="home">
+            <div class="hero-sparkles"></div>
 
             <div class="hero-content">
                 <p class="hero-label">WELCOME TO MY PORTFOLIO</p>
@@ -55,7 +56,7 @@
                 </h1>
 
                 <h2 class="hero-tagline">
-                    Building Ideas Into <span>Reality.</span>
+                    <span id="typing-text">Building Ideas Into Reality.</span><span class="typing-cursor">|</span>
                 </h2>
 
                 <p class="hero-description">
@@ -120,8 +121,8 @@
 
                 <article class="project-card">
                     <div class="project-image mission-one">
-                        <span>01</span>
-                    </div>
+    <img src="images/mission1-web.png" alt="Mission 1 Web 프로젝트 이미지">
+</div>
                     <p class="project-category">TRAINING PROJECT</p>
                     <h3>Mission 1 · Web</h3>
                     <p>Docker를 활용해 웹페이지를 만들고 컨테이너 실행 및 웹 서비스 배포를 경험한 프로젝트입니다.</p>
@@ -133,24 +134,26 @@
                     </a>
                 </article>
 
-                <article class="project-card">
-                    <div class="project-image mission-two">
-                        <span>02</span>
-                    </div>
-                    <p class="project-category">TRAINING PROJECT</p>
-                    <h3>Animal Quiz Game</h3>
-                    <p>Python과 객체지향 프로그래밍을 활용해 직접 구현한 게임 프로그램입니다.</p>
-                    <div class="project-tags">Python · OOP · JSON</div>
-                    <a class="project-link"
-                        href="https://github.com/yuu7708/Mission2-Animal-Quiz"
-                        target="_blank" rel="noopener noreferrer">
-                        View Project ↗
-                    </a>
-                </article>
+                
+<article class="project-card">
+    <div class="project-image mission-two">
+        <img src="images/animal-game.gif" alt="고양이가 게임하는 모습">
+    </div>
+    <p class="project-category">TRAINING PROJECT</p>
+    <h3>Animal Quiz Game</h3>
+    <p>Python과 객체지향 프로그래밍을 활용해 직접 구현한 게임 프로그램입니다.</p>
+    <div class="project-tags">Python · OOP · JSON</div>
+    <a class="project-link"
+        href="https://github.com/yuu7708/Mission2-Animal-Quiz"
+        target="_blank" rel="noopener noreferrer">
+        View Project ↗
+    </a>
+</article>
+
 
                 <article class="project-card">
                     <div class="project-image mission-three">
-                        <span>03</span>
+                        <img src="images/mission3-npu.png" alt="Mini NPU Simulator AI 칩 이미지">
                     </div>
                     <p class="project-category">TRAINING PROJECT</p>
                     <h3>Mini NPU Simulator</h3>
@@ -165,7 +168,7 @@
 
                 <article class="project-card">
                     <div class="project-image healthcare">
-                        <span>04</span>
+                       <img src="images/ai-healthcare.png" alt="AI Healthcare 의료 소통 서비스 이미지">
                     </div>
                     <p class="project-category">TERM PROJECT</p>
                     <h3>AI Healthcare</h3>
@@ -178,7 +181,7 @@
 
                 <article class="project-card">
                     <div class="project-image portfolio-project">
-                        <span>05</span>
+                        <img src="images/gong-portfolio.png" alt="G.ONG Portfolio 로고 이미지">
                     </div>
                     <p class="project-category">PERSONAL PROJECT</p>
                     <h3>G.ONG Portfolio</h3>
@@ -209,6 +212,11 @@
                     코드를 통해 더 나은 세상을 꿈꾸는 개발자입니다.<br>
                     배우고 도전하며, 작은 아이디어를 하나씩 현실로 만들어 갑니다.
                 </p>
+                <img
+                    src="images/about-cat.png"
+                    alt="바닥에 엎드려 쉬고 있는 고양이"
+                    class="about-cat"
+                >
             </section>
 
             
@@ -220,21 +228,63 @@
 
     
 <div class="skill-list">
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>JavaScript</span>
-    <span>Python</span>
-    <span>Git</span>
-    <span>GitHub</span>
-    <span>Docker</span>
-    <span>JSON</span>
-    <span>AI</span>
-    <span>RAG</span>
+    <div class="skill-item">
+        <img src="images/skill-html.png" alt="HTML">
+        <span>HTML</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-css.png" alt="CSS">
+        <span>CSS</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-javascript.png" alt="JavaScript">
+        <span>JavaScript</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-python.png" alt="Python">
+        <span>Python</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-git.png" alt="Git">
+        <span>Git</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-github.png" alt="GitHub">
+        <span>GitHub</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-docker.png" alt="Docker">
+        <span>Docker</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-json.png" alt="JSON">
+        <span>JSON</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-ai.png" alt="AI">
+        <span>AI</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-rag.png" alt="RAG">
+        <span>RAG</span>
+    </div>
+
+    <div class="skill-item">
+        <img src="images/skill-vscode.png" alt="VS Code">
+        <span>VS Code</span>
+    </div>
 </div>
-
-
     
-<div class="skills-github">
+<div class="skills-github" id="github">
     <p class="section-label">✦ CODE &amp; CONTRIBUTION</p>
     <h3>GitHub <span>Projects.</span></h3>
     <p>제가 직접 만들고 배운 프로젝트들을 확인해 보세요.</p>
@@ -261,7 +311,6 @@
 </section>
 
 </div>
-</main>
 
 
         <!-- CONTACT -->

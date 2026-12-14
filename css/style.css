@@ -182,11 +182,38 @@ button {
     inset: 0;
     z-index: -1;
     pointer-events: none;
+
     background:
-        radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1.5px);
-    background-size: 95px 95px;
-    opacity: 0.22;
+        radial-gradient(circle, rgba(255,255,255,1) 1.4px, rgba(255,255,255,0.35) 2px, transparent 4px),
+        radial-gradient(circle, rgba(255,220,170,1) 1.5px, rgba(255,220,170,0.3) 3px, transparent 5px),
+        radial-gradient(circle, rgba(210,175,255,1) 1.6px, rgba(210,175,255,0.35) 3px, transparent 5px);
+
+    background-size:
+        95px 95px,
+        145px 145px,
+        190px 190px;
+
+    background-position:
+        0 0,
+        45px 30px,
+        90px 70px;
+
+    opacity: 0.4;
     mask-image: linear-gradient(to bottom, black, transparent);
+
+    animation: starTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+    0% {
+        opacity: 0.25;
+        filter: brightness(0.9);
+    }
+
+    100% {
+        opacity: 0.8;
+        filter: brightness(1.8);
+    }
 }
 
 .hero::after {
@@ -201,7 +228,53 @@ button {
     filter: blur(100px);
     z-index: -1;
 }
+/* 십자 모양 별 스파클 */
+.hero-sparkles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 
+    background:
+        radial-gradient(ellipse 1px 16px, rgba(255,255,255,1), transparent 75%),
+        radial-gradient(ellipse 16px 1px, rgba(255,255,255,1), transparent 75%),
+        radial-gradient(circle, #ffffff 1.5px, transparent 3px),
+
+        radial-gradient(ellipse 1px 9px, rgba(220,190,255,0.9), transparent 75%),
+        radial-gradient(ellipse 9px 1px, rgba(220,190,255,0.9), transparent 75%),
+        radial-gradient(circle, rgba(220,190,255,0.9) 1px, transparent 3px);
+
+    background-size:
+        190px 190px,
+        190px 190px,
+        190px 190px,
+        270px 270px,
+        270px 270px,
+        270px 270px;
+
+    background-position:
+        35px 45px,
+        35px 45px,
+        35px 45px,
+        120px 90px,
+        120px 90px,
+        120px 90px;
+
+    opacity: 0.7;
+    animation: sparkleTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleTwinkle {
+    0% {
+        opacity: 0.3;
+        filter: brightness(0.9);
+    }
+
+    100% {
+        opacity: 0.95;
+        filter: brightness(1.8);
+    }
+}
 .hero-content {
     width: 46%;
     max-width: 620px;
@@ -221,18 +294,49 @@ button {
     font-size: clamp(65px, 8vw, 112px);
     line-height: 1.05;
     letter-spacing: -4px;
+
     background: linear-gradient(
         110deg,
-        #f5d7ad,
-        #d7d9ff 48%,
-        #d3a8ef 85%
+        #f9d18b 0%,
+        #fff0cf 20%,
+        #eee5ff 40%,
+        #d9b5ff 60%,
+        #bd83f5 80%,
+        #fff0cf 100%
     );
+
+    background-size: 250% 100%;
+    background-position: 0% 50%;
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 25px rgba(184, 139, 230, 0.22));
+
+    filter:
+        drop-shadow(0 0 12px rgba(255, 205, 139, 0.3))
+        drop-shadow(0 0 28px rgba(190, 130, 255, 0.45));
+
+    animation: logoShimmer 5s ease-in-out infinite;
 }
 
+@keyframes logoShimmer {
+    0% {
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 12px rgba(255, 205, 139, 0.3))
+                drop-shadow(0 0 20px rgba(190, 130, 255, 0.3));
+    }
+
+    50% {
+        background-position: 100% 50%;
+        filter: drop-shadow(0 0 20px rgba(255, 225, 170, 0.65))
+                drop-shadow(0 0 38px rgba(190, 130, 255, 0.65));
+    }
+
+    100% {
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 12px rgba(255, 205, 139, 0.3))
+                drop-shadow(0 0 20px rgba(190, 130, 255, 0.3));
+    }
+}
 .hero-tagline {
     font-size: clamp(21px, 2.6vw, 35px);
     line-height: 1.3;
@@ -240,8 +344,18 @@ button {
     white-space: nowrap;
 }
 
-.hero-tagline span {
-    color: var(--gold-light);
+/* HERO TITLE COLORS */
+
+#typing-text {
+    color: #8FAFC4;
+}
+
+#typing-text .reality-highlight {
+    color: #a8865b !important;
+}
+
+.typing-cursor {
+    color: #a8865b !important;
 }
 
 .hero-description {
@@ -332,7 +446,7 @@ button {
     object-fit: contain;
     position: relative;
     z-index: 3;
-    transform: translateX(-35px);
+    transform: translateX(0);
     filter: drop-shadow(0 0 25px rgba(190, 137, 225, 0.2));
 }
 
@@ -512,8 +626,8 @@ button {
     border-radius: 14px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    padding: 10px;
+    justify-content: center;
+    padding: 0;
     overflow: hidden;
     position: relative;
 }
@@ -524,6 +638,25 @@ button {
     font-weight: 700;
     opacity: 0.55;
     text-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+}
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+}
+/* AI Healthcare 이미지 전체 표시 */
+.project-image.healthcare img {
+    object-fit: contain;
+}
+/* G.ONG Portfolio 이미지 전체 표시 */
+.project-image.portfolio-project img {
+    object-fit: contain;
+}
+/* 고양이 GIF 위치 조정 */
+.project-image.mission-two img {
+    object-position: center 20%;
 }
 
 .mission-one {
@@ -634,32 +767,44 @@ button {
     line-height: 2;
 }
 
+/* SKILLS */
 .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
     margin-top: 25px;
 }
 
-.skill-list span {
-    min-width: 65px;
-    padding: 10px 15px;
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
     border: 1px solid rgba(216, 183, 122, 0.28);
-    border-radius: 30px;
-    color: var(--gold-light);
-    font-size: 12px;
-    text-align: center;
+    border-radius: 15px;
     background: rgba(255, 255, 255, 0.035);
     transition: 0.3s;
 }
 
-.skill-list span:hover {
+.skill-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.skill-item span {
+    color: var(--gold-light);
+    font-size: 12px;
+    text-align: center;
+}
+
+.skill-item:hover {
     transform: translateY(-4px);
     background: rgba(143, 97, 190, 0.2);
     border-color: var(--purple);
 }
-
-
 /* SKILLS + GITHUB */
 
 .skills-github {
@@ -1100,7 +1245,7 @@ body.light-mode .about .section-description {
     color: #62576b;
 }
 
-body.light-mode .skill-list span {
+botaglinedy.light-mode .skill-list span {
     color: #76518f;
     background: #fff;
 }
@@ -1163,4 +1308,32 @@ body.light-mode .contact {
 .filter-btn:focus-visible {
     outline: 3px solid var(--purple);
     outline-offset: 4px;
+}
+
+/* TYPING CURSOR */
+
+.typing-cursor {
+    display: inline-block;
+    margin-left: 5px;
+    font-weight: 400;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+/* ABOUT CAT - MOBILE */
+
+@media (max-width: 768px) {
+    .about-cat {
+        width: 220px;
+        max-width: 65%;
+        margin: 15px 0 0 auto;
+    }
 }

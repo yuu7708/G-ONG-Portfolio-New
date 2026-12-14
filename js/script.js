@@ -282,3 +282,46 @@ if (copyright) {
     copyright.textContent =
         `© ${new Date().getFullYear()} G.ONG. All Rights Reserved.`;
 }
+
+// 8. TYPING EFFECT
+
+
+const typingText = document.getElementById('typing-text');
+
+if (typingText) {
+    const firstMessage = 'Building Ideas Into ';
+    const secondMessage = 'Reality.';
+
+    let index = 0;
+
+    typingText.textContent = '';
+
+    function typeFirstPart() {
+        if (index < firstMessage.length) {
+            typingText.textContent += firstMessage.charAt(index);
+            index++;
+
+            setTimeout(typeFirstPart, 100);
+        } else {
+            const highlight = document.createElement('span');
+            highlight.className = 'reality-highlight';
+            typingText.appendChild(highlight);
+
+            let secondIndex = 0;
+
+            function typeSecondPart() {
+                if (secondIndex < secondMessage.length) {
+                    highlight.textContent += secondMessage.charAt(secondIndex);
+                    secondIndex++;
+
+                    setTimeout(typeSecondPart, 100);
+                }
+            }
+
+            typeSecondPart();
+        }
+    }
+
+    typeFirstPart();
+}
+
