@@ -1328,12 +1328,20 @@ body.light-mode .contact {
         opacity: 0;
     }
 }
-/* ABOUT CAT - MOBILE */
+/* ABOUT CAT - RESPONSIVE */
+
+.about-cat {
+    display: block;
+    width: 910px;
+    max-width: 100%;
+    height: auto;
+    margin: 40px 0 0 auto;
+}
 
 @media (max-width: 768px) {
     .about-cat {
-        width: 220px;
-        max-width: 65%;
-        margin: 15px 0 0 auto;
+        width: 550px;
+        max-width: 95%;
+        margin: 43px auto 0;
     }
 }
