@@ -74,6 +74,8 @@ G.ONG의 프로젝트 경험과 기술 학습 과정을 한눈에 확인할 수 
 - API 요청 실패 시 오류 안내 및 재시도 기능
 - 저장소 데이터가 없을 때 빈 상태 안내
 - JavaScript filter와 map을 활용한 저장소 필터링 및 화면 렌더링
+- GitHub 저장소 URL 검증 및 `textContent`를 활용한 안전한 DOM 렌더링
+- 외부 링크에 `noopener noreferrer`를 적용해 새 탭 연결 보안 강화
 
 ### Contact 기능
 - 이름, 이메일, 메시지 입력
