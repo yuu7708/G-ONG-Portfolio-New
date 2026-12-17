@@ -2,18 +2,42 @@
 <!DOCTYPE html>
 <html lang="ko">
 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>G.ONG | Creative Developer Portfolio</title>
-    <meta name="description" content="G.ONG의 개인 포트폴리오입니다. 아이디어를 현실로 만드는 여정을 소개합니다.">
+    <!-- 기본 SEO -->
+    <title>G.ONG | 개인 포트폴리오</title>
+    <meta name="description" content="G.ONG의 개인 포트폴리오입니다. 아이디어를 현실로 만드는 여정과 학습 과정, 프로젝트를 소개합니다.">
+    <meta name="author" content="G.ONG">
+    <meta name="robots" content="index, follow">
 
+    <!-- 대표 주소 -->
+    <link rel="canonical" href="https://yuu7708.github.io/G-ONG-Portfolio-New/">
+
+    <!-- 브라우저 테마 -->
     <meta name="theme-color" content="#09090d">
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="G.ONG | 개인 포트폴리오">
+    <meta property="og:description" content="Always Growing, Always Creating. G.ONG의 프로젝트와 성장 과정을 소개합니다.">
+    <meta property="og:url" content="https://yuu7708.github.io/G-ONG-Portfolio-New/">
+    <meta property="og:image" content="https://yuu7708.github.io/G-ONG-Portfolio-New/images/01-desktop.png">
+    <meta property="og:image:alt" content="G.ONG 개인 포트폴리오 데스크톱 화면">
+
+    <!-- Twitter 카드 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="G.ONG | 개인 포트폴리오">
+    <meta name="twitter:description" content="G.ONG의 프로젝트와 성장 과정을 소개합니다.">
+    <meta name="twitter:image" content="https://yuu7708.github.io/G-ONG-Portfolio-New/images/01-desktop.png">
+
+    <!-- CSS 및 JavaScript -->
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
+
 
 <body>
 
@@ -107,23 +131,6 @@
                     <h2>Selected <span>Works.</span></h2>
                 </div>
 
-                <div class="project-controls">
-                    <span class="project-counter">
-                        <span id="projectCurrent">01</span>
-                        <span class="counter-divider">/</span>
-                        05
-                    </span>
-
-                    <button type="button" class="project-arrow"
-                        id="projectPrev" aria-label="이전 프로젝트">
-                        ←
-                    </button>
-
-                    <button type="button" class="project-arrow"
-                        id="projectNext" aria-label="다음 프로젝트">
-                        →
-                    </button>
-                </div>
             </div>
 
             <div class="project-track" id="projectTrack">
@@ -374,12 +381,25 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <a href="#home" class="footer-logo">G.ONG<span>.</span></a>
-        <p>Always Growing, Always Creating.</p>
-        <p class="copyright">© 2026 G.ONG. All Rights Reserved.</p>
-    </footer>
+    
+<!-- FOOTER -->
+<footer class="footer">
+    <a href="#home" class="footer-logo">G.ONG<span>.</span></a>
+
+    <p>Always Growing, Always Creating.</p>
+
+    <div class="footer-social">
+        <a href="https://github.com/yuu7708"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="G.ONG GitHub 프로필">
+            GitHub ↗
+        </a>
+    </div>
+
+    <p class="copyright">© 2026 G.ONG. All Rights Reserved.</p>
+</footer>
+
 
     <!-- SCROLL TO TOP -->
     <button class="scroll-top" id="scrollTop"

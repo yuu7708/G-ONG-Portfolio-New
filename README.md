@@ -61,8 +61,9 @@ G.ONG의 프로젝트 경험과 기술 학습 과정을 한눈에 확인할 수 
 - 맨 위로 이동 버튼
 - 스크롤 위치에 따른 헤더 스타일 변경
 - IntersectionObserver를 활용한 섹션 등장 애니메이션
-- 프로젝트 카드 슬라이드 기능
+- CSS Grid와 auto-fit, minmax를 활용한 반응형 프로젝트 카드 배치
 - 모바일 햄버거 메뉴
+- Footer GitHub 프로필 링크
 - 키보드 접근성을 고려한 포커스 표시
 
 ### GitHub API 연동
@@ -132,8 +133,9 @@ JavaScript를 사용해 사용자 상호작용과 동적인 화면 기능을 구
 - `addEventListener`를 이용한 이벤트 처리
 - `classList`를 이용한 클래스 제어
 - `textContent`, `innerHTML`을 활용한 화면 내용 변경
-- Arrow Function 및 Template Literal 활용
-- Destructuring, map, filter, forEach 활용
+- Arrow Function을 활용한 함수 및 이벤트 처리
+- Destructuring을 활용한 GitHub 저장소 데이터 추출
+- map, filter, forEach를 활용한 데이터 처리 및 카드 렌더링
 - `async/await`와 `try/catch`를 이용한 비동기 처리
 - `preventDefault()`를 이용한 기본 이벤트 제어
 

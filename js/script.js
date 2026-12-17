@@ -174,63 +174,9 @@ projectCards.forEach(function (card) {
 });
 
 
-// 5. PROJECT SLIDER
 
-const projectTrack = document.getElementById('projectTrack');
-const projectPrev = document.getElementById('projectPrev');
-const projectNext = document.getElementById('projectNext');
-const projectCurrent = document.getElementById('projectCurrent');
-
-if (projectTrack && projectPrev && projectNext) {
-
-    function getProjectStep() {
-        const firstCard = projectTrack.querySelector('.project-card');
-
-        if (!firstCard) return 0;
-
-        const cardStyle = window.getComputedStyle(firstCard);
-        const cardWidth = firstCard.getBoundingClientRect().width;
-        const gap = parseFloat(window.getComputedStyle(projectTrack).gap) || 0;
-
-        return cardWidth + gap;
-    }
-
-    function updateProjectCounter() {
-        const step = getProjectStep();
-
-        if (!step || !projectCurrent) return;
-
-        const currentIndex = Math.round(projectTrack.scrollLeft / step) + 1;
-
-        projectCurrent.textContent = String(
-            Math.min(currentIndex, projectTrack.children.length)
-        ).padStart(2, '0');
-    }
-
-    projectNext.addEventListener('click', function () {
-        projectTrack.scrollBy({
-            left: getProjectStep(),
-            behavior: 'smooth'
-        });
-    });
-
-    projectPrev.addEventListener('click', function () {
-        projectTrack.scrollBy({
-            left: -getProjectStep(),
-            behavior: 'smooth'
-        });
-    });
-
-    projectTrack.addEventListener('scroll', updateProjectCounter);
-
-    window.addEventListener('resize', updateProjectCounter);
-
-    updateProjectCounter();
-}
-
-
-
-
+// 5. PROJECT GRID
+// 프로젝트 카드는 CSS Grid로 자동 배치됩니다.
 
 // 6. GITHUB REPOSITORIES + FILTER
 
@@ -239,11 +185,12 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const githubRetry = document.getElementById('githubRetry');
 
 
+
 // GitHub 저장소 카드 렌더링
-function renderRepositories() {
+const renderRepositories = () => {
     if (!githubRepos) return;
 
-    const filteredRepos = STATE.repositories.filter(function (repo) {
+    const filteredRepos = STATE.repositories.filter((repo) => {
         return (
             STATE.selectedFilter === 'all' ||
             repo.categories.includes(STATE.selectedFilter)
@@ -258,49 +205,62 @@ function renderRepositories() {
         return;
     }
 
-    // 저장소 카드 생성
-    filteredRepos.forEach(function (repo) {
+    // 저장소 데이터를 카드 요소로 변환
+    const cards = filteredRepos.map((repo) => {
+        const {
+            name,
+            description,
+            language,
+            html_url
+        } = repo;
+
         const card = document.createElement('a');
         card.className = 'github-repo-card';
 
         // GitHub 주소 검증
         try {
-            const repoUrl = new URL(repo.html_url);
+            const repoUrl = new URL(html_url);
 
             if (
                 repoUrl.protocol !== 'https:' ||
                 repoUrl.hostname !== 'github.com'
             ) {
-                return;
+                return null;
             }
 
             card.href = repoUrl.href;
         } catch (error) {
-            return;
+            return null;
         }
 
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
 
         const title = document.createElement('h3');
-        title.textContent = repo.name || '이름 없는 저장소';
+        title.textContent = name || '이름 없는 저장소';
         card.appendChild(title);
 
-        if (repo.description) {
-            const description = document.createElement('p');
-            description.textContent = repo.description;
-            card.appendChild(description);
+        if (description) {
+            const descriptionElement = document.createElement('p');
+            descriptionElement.textContent = description;
+            card.appendChild(descriptionElement);
         }
 
-        if (repo.language) {
-            const language = document.createElement('span');
-            language.textContent = repo.language;
-            card.appendChild(language);
+        if (language) {
+            const languageElement = document.createElement('span');
+            languageElement.textContent = language;
+            card.appendChild(languageElement);
         }
 
-        githubRepos.appendChild(card);
+        return card;
     });
-}
+
+    // 유효한 카드만 화면에 표시
+    cards
+        .filter((card) => card !== null)
+        .forEach((card) => githubRepos.appendChild(card));
+};
+
 
 
 // GitHub API 데이터 불러오기
