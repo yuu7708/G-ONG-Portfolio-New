@@ -4,38 +4,121 @@
 // ================================
 
 
-// 1. DARK MODE TOGGLE
+
+// ================================
+// 1. STATE MANAGEMENT
+// ================================
+
+const STATE = {
+    theme: localStorage.getItem('gong-theme') || 'dark',
+    repositories: [],
+    selectedFilter: 'all',
+    isLoading: false
+};
+
+
+// ================================
+// 2. DARK MODE TOGGLE
+// ================================
 
 const themeToggle = document.getElementById('themeToggle');
 
+function applyTheme() {
+    document.body.classList.toggle(
+        'light-mode',
+        STATE.theme === 'light'
+    );
+
+    if (themeToggle) {
+        themeToggle.textContent =
+            STATE.theme === 'light' ? '☀' : '☾';
+
+        themeToggle.setAttribute(
+            'aria-label',
+            STATE.theme === 'light'
+                ? '다크 모드로 전환'
+                : '라이트 모드로 전환'
+        );
+    }
+}
+
+// 페이지를 열 때 저장된 테마 적용
+applyTheme();
+
+// 테마 버튼 클릭 이벤트
 if (themeToggle) {
     themeToggle.addEventListener('click', function () {
-        document.body.classList.toggle('light-mode');
+        STATE.theme =
+            STATE.theme === 'dark' ? 'light' : 'dark';
 
-        if (document.body.classList.contains('light-mode')) {
-            themeToggle.textContent = '☀';
-            themeToggle.setAttribute('aria-label', '다크 모드로 전환');
-        } else {
-            themeToggle.textContent = '☾';
-            themeToggle.setAttribute('aria-label', '라이트 모드로 전환');
-        }
+        localStorage.setItem('gong-theme', STATE.theme);
+
+        applyTheme();
     });
 }
 
 
-// 2. SCROLL TO TOP BUTTON
+ 
+// ================================
+// 3. MOBILE HAMBURGER MENU
+// ================================
+
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener('click', function () {
+        const isActive = mainNav.classList.toggle('active');
+
+        menuToggle.textContent = isActive ? '✕' : '☰';
+
+        menuToggle.setAttribute(
+            'aria-expanded',
+            String(isActive)
+        );
+
+        menuToggle.setAttribute(
+            'aria-label',
+            isActive ? '메뉴 닫기' : '메뉴 열기'
+        );
+    });
+
+    mainNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            mainNav.classList.remove('active');
+
+            menuToggle.textContent = '☰';
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', '메뉴 열기');
+        });
+    });
+}
+
+
+
+// 2. SCROLL TO TOP BUTTON + HEADER SCROLL EFFECT
 
 const scrollTopButton = document.getElementById('scrollTop');
+const header = document.querySelector('.header');
 
-if (scrollTopButton) {
-    window.addEventListener('scroll', function () {
+window.addEventListener('scroll', function () {
+    // 맨 위로 이동 버튼
+    if (scrollTopButton) {
         if (window.scrollY > 300) {
             scrollTopButton.classList.add('show');
         } else {
             scrollTopButton.classList.remove('show');
         }
-    });
+    }
 
+    // 헤더 스크롤 효과
+    if (header) {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+    }
+});
+
+if (scrollTopButton) {
     scrollTopButton.addEventListener('click', function () {
         window.scrollTo({
             top: 0,
@@ -43,6 +126,7 @@ if (scrollTopButton) {
         });
     });
 }
+
 
 
 // 3. SMOOTH SCROLL
@@ -149,130 +233,143 @@ if (projectTrack && projectPrev && projectNext) {
 
 
 
+
 // 6. GITHUB REPOSITORIES + FILTER
 
 const githubRepos = document.getElementById('github-repos');
 const filterButtons = document.querySelectorAll('.filter-btn');
+const githubRetry = document.getElementById('githubRetry');
 
-if (githubRepos) {
+// GitHub 저장소 카드 렌더링
+function renderRepositories() {
+    if (!githubRepos) return;
 
-    fetch('https://api.github.com/users/yuu7708/repos?sort=updated&per_page=100')
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error('GitHub 정보를 불러오지 못했습니다.');
-            }
+    const filteredRepos = STATE.repositories.filter(function (repo) {
+        return (
+            STATE.selectedFilter === 'all' ||
+            repo.categories.includes(STATE.selectedFilter)
+        );
+    });
 
-            return response.json();
-        })
-        .then(function (repositories) {
+    const repoCards = filteredRepos.map(function (repo) {
+        return `
+            <a class="github-repo-card"
+                href="${repo.html_url}"
+                target="_blank"
+                rel="noopener noreferrer">
+                <h3>${repo.name}</h3>
+                ${repo.description ? `<p>${repo.description}</p>` : ''}
+                ${repo.language ? `<span>${repo.language}</span>` : ''}
+            </a>
+        `;
+    });
 
-            githubRepos.innerHTML = '';
+    githubRepos.innerHTML = repoCards.join('');
 
-            repositories.forEach(function (repo) {
-
-                const repoCard = document.createElement('a');
-
-                repoCard.className = 'github-repo-card';
-                repoCard.href = repo.html_url;
-                repoCard.target = '_blank';
-                repoCard.rel = 'noopener noreferrer';
-
-                const repoName = document.createElement('h3');
-                repoName.textContent = repo.name;
-
-                repoCard.appendChild(repoName);
-
-                // 설명이 있는 저장소만 표시
-                if (repo.description) {
-                    const repoDescription = document.createElement('p');
-                    repoDescription.textContent = repo.description;
-                    repoCard.appendChild(repoDescription);
-                }
-
-                // 언어 정보가 있는 저장소만 표시
-                if (repo.language) {
-                    const repoLanguage = document.createElement('span');
-                    repoLanguage.textContent = repo.language;
-                    repoCard.appendChild(repoLanguage);
-                }
-
-                // 저장소 이름과 주제를 이용한 분류
-                const repoNameLower = repo.name.toLowerCase();
-                const repoTopics = repo.topics || [];
-
-                const categories = [];
-
-                if (
-                    repoNameLower.includes('mission1') ||
-                    repoTopics.includes('web') ||
-                    repo.language === 'HTML' ||
-                    repo.language === 'CSS'
-                ) {
-                    categories.push('web');
-                }
-
-                if (
-                    repo.language === 'Python' ||
-                    repoNameLower.includes('animal-quiz') ||
-                    repoNameLower.includes('mini-npu')
-                ) {
-                    categories.push('python');
-                }
-
-                if (
-                    repoNameLower.includes('mission1') ||
-                    repoTopics.includes('docker')
-                ) {
-                    categories.push('docker');
-                }
-
-                repoCard.dataset.categories = categories.join(' ');
-
-                githubRepos.appendChild(repoCard);
-            });
-
-            if (repositories.length === 0) {
-                githubRepos.textContent = '표시할 저장소가 없습니다.';
-            }
-
-            // 필터 버튼 작동
-            filterButtons.forEach(function (button) {
-
-                button.addEventListener('click', function () {
-
-                    const selectedFilter = button.dataset.filter;
-
-                    filterButtons.forEach(function (item) {
-                        item.classList.remove('active');
-                    });
-
-                    button.classList.add('active');
-
-                    const repoCards = githubRepos.querySelectorAll('.github-repo-card');
-
-                    repoCards.forEach(function (card) {
-
-                        const categories = card.dataset.categories.split(' ');
-
-                        if (
-                            selectedFilter === 'all' ||
-                            categories.includes(selectedFilter)
-                        ) {
-                            card.style.display = 'block';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        })
-        .catch(function (error) {
-            console.error(error);
-
-            githubRepos.textContent =
-                'GitHub 저장소를 불러오지 못했습니다. GitHub에서 직접 확인해 주세요.';
-        });
+    if (filteredRepos.length === 0) {
+        githubRepos.textContent = '선택한 카테고리에 저장소가 없습니다.';
+    }
 }
+
+// GitHub API 데이터 불러오기
+async function loadRepositories() {
+    if (!githubRepos) return;
+
+    STATE.isLoading = true;
+
+    if (githubRetry) {
+        githubRetry.hidden = true;
+    }
+
+    githubRepos.innerHTML =
+        '<p class="github-loading" role="status">GitHub 저장소를 불러오는 중입니다...</p>';
+
+    try {
+        const response = await fetch(
+            'https://api.github.com/users/yuu7708/repos?sort=updated&per_page=100'
+        );
+
+        if (!response.ok) {
+            throw new Error('GitHub API 요청에 실패했습니다.');
+        }
+
+        const repositories = await response.json();
+
+        STATE.repositories = repositories.map(function (repo) {
+            const repoNameLower = repo.name.toLowerCase();
+            const repoTopics = repo.topics || [];
+            const categories = [];
+
+            if (
+                repoNameLower.includes('mission1') ||
+                repoTopics.includes('web') ||
+                repo.language === 'HTML' ||
+                repo.language === 'CSS'
+            ) {
+                categories.push('web');
+            }
+
+            if (
+                repo.language === 'Python' ||
+                repoNameLower.includes('animal-quiz') ||
+                repoNameLower.includes('mini-npu')
+            ) {
+                categories.push('python');
+            }
+
+            if (
+                repoNameLower.includes('mission1') ||
+                repoTopics.includes('docker')
+            ) {
+                categories.push('docker');
+            }
+
+            return {
+                ...repo,
+                categories: categories
+            };
+        });
+
+        STATE.isLoading = false;
+        renderRepositories();
+
+    } catch (error) {
+        console.error(error);
+
+        STATE.isLoading = false;
+
+        githubRepos.innerHTML =
+            '<p class="github-error" role="alert">GitHub 저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';
+
+        if (githubRetry) {
+            githubRetry.hidden = false;
+        }
+    }
+}
+
+// 카테고리 필터 이벤트
+filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+        STATE.selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach(function (item) {
+            item.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        renderRepositories();
+    });
+});
+
+// 재시도 버튼
+if (githubRetry) {
+    githubRetry.addEventListener('click', loadRepositories);
+}
+
+// 최초 실행
+loadRepositories();
+
 
 // 7. CURRENT YEAR
 
@@ -325,3 +422,129 @@ if (typingText) {
     typeFirstPart();
 }
 
+// ================================
+// 9. CONTACT FORM LIVE VALIDATION
+// ================================
+
+const contactForm = document.querySelector('.contact-form');
+
+if (contactForm) {
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+
+    function validateName() {
+        if (!nameInput.value.trim()) {
+            nameError.textContent = '이름을 입력해 주세요.';
+            return false;
+        }
+
+        nameError.textContent = '';
+        return true;
+    }
+
+    function validateEmail() {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailInput.value.trim()) {
+            emailError.textContent = '이메일을 입력해 주세요.';
+            return false;
+        }
+
+        if (!emailPattern.test(emailInput.value.trim())) {
+            emailError.textContent = '올바른 이메일 주소를 입력해 주세요.';
+            return false;
+        }
+
+        emailError.textContent = '';
+        return true;
+    }
+
+    function validateMessage() {
+        if (!messageInput.value.trim()) {
+            messageError.textContent = '메시지를 입력해 주세요.';
+            return false;
+        }
+
+        messageError.textContent = '';
+        return true;
+    }
+
+    // 입력할 때마다 실시간 검사
+    nameInput.addEventListener('input', validateName);
+    emailInput.addEventListener('input', validateEmail);
+    messageInput.addEventListener('input', validateMessage);
+
+    
+// 제출하기 전에 전체 검사 및 전송 결과 확인
+const formSuccess = document.getElementById('formSuccess');
+
+contactForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isMessageValid = validateMessage();
+
+    if (!isNameValid || !isEmailValid || !isMessageValid) {
+        return;
+    }
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: {
+                Accept: 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('전송에 실패했습니다.');
+        }
+
+        if (formSuccess) {
+            formSuccess.textContent =
+                '메시지가 성공적으로 전송되었습니다. 감사합니다!';
+        }
+
+        contactForm.reset();
+
+    } catch (error) {
+        if (formSuccess) {
+            formSuccess.textContent =
+                '메시지 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+        }
+    }
+});
+
+}
+
+
+// ================================
+// 10. INTERSECTION OBSERVER
+// ================================
+
+const observerOptions = {
+    threshold: 0.2
+};
+
+const sectionObserver = new IntersectionObserver(
+    function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    observerOptions
+);
+
+document.querySelectorAll('.section').forEach(function (section) {
+    sectionObserver.observe(section);
+});

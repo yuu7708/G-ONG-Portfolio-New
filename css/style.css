@@ -6,7 +6,9 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
+
 :root {
+    /* COLOR */
     --bg: #08080d;
     --bg-soft: #100e19;
     --card: #171421;
@@ -16,6 +18,19 @@
     --gold-light: #f4d9ad;
     --purple: #a77ce8;
     --border: rgba(224, 190, 235, 0.2);
+
+    /* FONT */
+    --font-main: 'DM Sans', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+
+    /* SPACING */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+
+    /* EFFECT */
     --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
@@ -30,14 +45,16 @@ html {
     scroll-padding-top: 100px;
 }
 
+
 body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-main);
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
     overflow-x: hidden;
     transition: background 0.3s, color 0.3s;
 }
+
 
 a {
     color: inherit;
@@ -71,13 +88,15 @@ button {
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
+
 .logo,
 .footer-logo {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: 25px;
     font-weight: 700;
     letter-spacing: 2px;
 }
+
 
 .logo {
     white-space: nowrap;
@@ -290,7 +309,7 @@ button {
 }
 
 .hero-logo {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: clamp(65px, 8vw, 112px);
     line-height: 1.05;
     letter-spacing: -4px;
@@ -453,13 +472,13 @@ button {
 .cat-placeholder {
     text-align: center;
     color: var(--gold-light);
-    font-family: 'Playfair Display', serif;
+   font-family: var(--font-heading);
     font-size: 35px;
     font-weight: 700;
 }
 
 .cat-placeholder p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-main);
     font-size: 10px;
     letter-spacing: 3px;
     color: #d2b9e6;
@@ -498,7 +517,7 @@ button {
 }
 
 .section h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: clamp(32px, 4vw, 48px);
     line-height: 1.2;
     margin-bottom: 20px;
@@ -633,7 +652,7 @@ button {
 }
 
 .project-image span {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: 56px;
     font-weight: 700;
     opacity: 0.55;
@@ -1344,4 +1363,149 @@ body.light-mode .contact {
         max-width: 95%;
         margin: 43px auto 0;
     }
+}
+
+/* ================================
+   MOBILE HAMBURGER MENU
+================================ */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+
+    .header {
+        position: fixed;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .header-actions {
+        order: 3;
+    }
+
+    .nav {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 20px 0;
+        background: var(--bg);
+    }
+
+    .nav.active {
+        display: flex;
+    }
+}
+
+/* ================================
+   GITHUB LOADING / ERROR / RETRY
+================================ */
+
+.github-loading,
+.github-error {
+    width: 100%;
+    text-align: center;
+    padding: var(--space-lg);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.github-error {
+    color: #e8a0a0;
+}
+
+.github-retry {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 28px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.github-retry:hover {
+    background: var(--gold);
+    color: #08080d;
+    transform: translateY(-3px);
+}
+
+.github-retry[hidden] {
+    display: none;
+}
+
+/* ================================
+   HEADER SCROLL EFFECT
+================================ */
+
+.header {
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+    background: rgba(8, 8, 13, 0.95);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+}
+
+/* ================================
+   SECTION REVEAL ANIMATION
+================================ */
+
+.section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 애니메이션을 줄이도록 설정한 사용자 배려 */
+@media (prefers-reduced-motion: reduce) {
+    .section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ================================
+   CONTACT FORM FEEDBACK
+================================ */
+
+.form-error {
+    display: block;
+    min-height: 18px;
+    margin: 5px 0 12px;
+    color: #e8a0a0;
+    font-size: 13px;
+}
+
+.form-success {
+    margin-top: 18px;
+    color: var(--gold-light);
+    font-size: 14px;
+    line-height: 1.6;
 }

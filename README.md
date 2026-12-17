@@ -14,17 +14,21 @@ G.ONG의 프로젝트 경험과 기술 학습 과정을 한눈에 확인할 수 
 
 ## 2. 개발 환경 및 기술
 
+### 웹 개발 기술
 - HTML5
 - CSS3
-- JavaScript
-- Python
-- JSON
+- JavaScript (ES6+)
 - Git
 - GitHub
+- Visual Studio Code
+
+### 프로젝트 관련 기술
+- Python
+- JSON
 - Docker
 - AI
 - RAG
-- VS Code
+- NER
 
 ## 3. 주요 구성
 
@@ -32,7 +36,7 @@ G.ONG의 프로젝트 경험과 기술 학습 과정을 한눈에 확인할 수 
 - **About**: 자기소개 및 이미지
 - **Projects**: 주요 프로젝트 소개
 - **Skills**: 아이콘 이미지로 표현한 기술 및 역량
-- **GitHub**: GitHub 저장소 연동 및 프로젝트 확인
+- **GitHub**: GitHub API를 활용한 저장소 연동 및 프로젝트 확인
 - **Contact**: 문의 메시지 전송
 
 ## 4. 프로젝트 목록
@@ -45,22 +49,109 @@ G.ONG의 프로젝트 경험과 기술 학습 과정을 한눈에 확인할 수 
 | AI Healthcare | AI, RAG, NER, Healthcare |
 | G.ONG Portfolio | HTML, CSS, JavaScript |
 
+※ Mini NPU Simulator와 AI Healthcare는 서로 다른 프로젝트입니다.
+
 ## 5. 주요 기능
 
-- 다크 모드 전환
+### UI 및 사용자 경험
+- 다크 모드 및 라이트 모드 전환
+- LocalStorage를 활용한 테마 설정 유지
 - 메인 문구 타이핑 애니메이션 및 커서 효과
-- 자기소개 영역 이미지 표시
-- 기술별 아이콘 이미지 표시
 - 부드러운 페이지 스크롤
 - 맨 위로 이동 버튼
+- 스크롤 위치에 따른 헤더 스타일 변경
+- IntersectionObserver를 활용한 섹션 등장 애니메이션
 - 프로젝트 카드 슬라이드 기능
-- GitHub API를 활용한 저장소 목록 연동
-- GitHub 저장소 카테고리 필터링
-- 문의 메시지 전송 기능
+- 모바일 햄버거 메뉴
 - 키보드 접근성을 고려한 포커스 표시
-- 화면 크기에 대응하는 반응형 레이아웃
 
-## 6. 폴더 구조
+### GitHub API 연동
+- GitHub REST API를 통한 저장소 데이터 조회
+- async/await를 이용한 비동기 데이터 처리
+- try/catch를 활용한 오류 처리
+- 저장소 로딩 상태 표시
+- API 요청 실패 시 오류 안내 및 재시도 기능
+- 저장소 데이터가 없을 때 빈 상태 안내
+- JavaScript filter와 map을 활용한 저장소 필터링 및 화면 렌더링
+
+### Contact 기능
+- 이름, 이메일, 메시지 입력
+- input 이벤트를 이용한 실시간 유효성 검사
+- 이메일 형식 검사
+- 오류 메시지 표시 및 자동 제거
+- 제출 전 전체 입력값 검증
+- Formspree를 이용한 문의 메시지 전송
+
+## 6. HTML 구조 및 접근성
+
+HTML5 시맨틱 태그를 활용해 웹페이지 구조를 명확하게 구성했습니다.
+
+- `<header>`: 상단 로고와 내비게이션
+- `<nav>`: 페이지 이동 메뉴
+- `<main>`: 주요 콘텐츠 영역
+- `<section>`: 소개, 프로젝트, 기술, GitHub, 문의 영역
+- `<article>`: 독립적인 프로젝트 콘텐츠
+- `<footer>`: 하단 정보
+
+이미지에는 대체 텍스트(alt)를 적용하고, 문의 입력 요소에는 label을 연결했습니다.
+
+버튼과 메뉴에는 접근성을 고려한 설명 속성을 적용했으며, 키보드 사용자를 위한 포커스 표시도 구현했습니다.
+
+## 7. CSS 설계 및 반응형 구현
+
+### CSS 변수 관리
+
+`:root`에 색상, 글꼴, 간격, 그림자 변수를 정의해 디자인을 일관되게 관리했습니다.
+
+- COLOR: 배경, 텍스트, 포인트 색상
+- FONT: 본문 및 제목 글꼴
+- SPACING: 콘텐츠 간격
+- EFFECT: 그림자 효과
+
+### 레이아웃
+
+- Flexbox: 헤더 및 내비게이션 정렬
+- CSS Grid: 프로젝트 및 콘텐츠 배치
+- CSS Transition: 테마와 메뉴의 부드러운 변화
+- Media Query: 화면 크기에 따른 레이아웃 조정
+
+### 반응형 화면
+
+- 모바일: 햄버거 메뉴를 이용한 내비게이션
+- 태블릿: 화면 너비에 맞춘 콘텐츠 배치
+- 데스크톱: 넓은 화면에 최적화된 레이아웃
+
+모바일 메뉴는 760px 이하에서 표시되도록 구성했습니다.
+
+## 8. JavaScript 구현
+
+JavaScript를 사용해 사용자 상호작용과 동적인 화면 기능을 구현했습니다.
+
+- `const`, `let`을 이용한 변수 관리
+- `querySelector`, `querySelectorAll`을 활용한 DOM 탐색
+- `addEventListener`를 이용한 이벤트 처리
+- `classList`를 이용한 클래스 제어
+- `textContent`, `innerHTML`을 활용한 화면 내용 변경
+- Arrow Function 및 Template Literal 활용
+- Destructuring, map, filter, forEach 활용
+- `async/await`와 `try/catch`를 이용한 비동기 처리
+- `preventDefault()`를 이용한 기본 이벤트 제어
+
+### 상태 관리
+
+`STATE` 객체를 활용해 테마, GitHub 저장소 데이터, 선택된 필터, 로딩 상태를 관리합니다.
+
+상태에 따라 화면을 다시 렌더링하는 구조로 동적 콘텐츠를 구현했습니다.
+
+### IntersectionObserver
+
+화면에 섹션이 진입했을 때 애니메이션이 실행되도록 구성했습니다.
+
+- 관찰 기준(threshold): 0.2
+- 화면에 진입한 섹션에 visible 클래스를 적용
+- 애니메이션 실행 후 해당 요소 관찰 중단
+
+## 9. 폴더 구조
 
 ```text
 G-ONG-Portfolio-New/
@@ -95,17 +186,34 @@ G-ONG-Portfolio-New/
     └── skill-vscode.png
 ```
 
-## 7. 실행 방법
+## 10. 파일별 역할
 
-1. 저장소를 다운로드하거나 복제합니다.
+| 파일 | 역할 |
+|---|---|
+| `index.html` | 웹페이지 콘텐츠와 시맨틱 구조 |
+| `css/style.css` | 디자인, 레이아웃, 반응형 및 애니메이션 |
+| `js/script.js` | 이벤트, 테마, GitHub API, 폼 검증 |
+| `images/` | 프로젝트 및 기술 관련 이미지 |
+
+## 11. 실행 방법
+
+1. GitHub 저장소를 다운로드하거나 복제합니다.
 2. 프로젝트 폴더를 Visual Studio Code에서 엽니다.
-3. `index.html` 파일을 브라우저에서 실행합니다.
+3. Live Server 확장 프로그램을 사용해 `index.html`을 실행합니다.
+4. 브라우저에서 반응형 화면과 기능을 확인합니다.
 
-Visual Studio Code의 Live Server 확장 프로그램을 사용하면 편리하게 확인할 수 있습니다.
+## 12. 배포
 
-## 8. 제작 목적
+- 배포 방식: GitHub Pages
+- 배포 URL: https://yuu7708.github.io/G-ONG-Portfolio-New/
 
-이번 프로젝트를 통해 HTML, CSS, JavaScript를 활용한 웹사이트 제작 경험을 쌓고, 기존에 학습한 프로젝트들을 하나의 포트폴리오로 정리하고자 합니다.
+## 13. 제작 목적 및 배운 점
+
+이번 프로젝트를 통해 HTML, CSS, JavaScript를 활용한 웹사이트 제작 과정을 경험했습니다.
+
+단순히 화면을 구성하는 것에서 나아가 반응형 레이아웃, DOM 조작, 이벤트 처리, API 연동, 비동기 데이터 처리, 입력값 검증 및 사용자 경험 개선 방법을 학습했습니다.
+
+또한 기존에 학습한 프로젝트들을 하나의 포트폴리오로 정리하며 프로젝트를 구조화하고 소개하는 경험을 쌓았습니다.
 
 **Always Growing, Always Creating.**
 
