@@ -183,7 +183,11 @@ G-ONG-Portfolio-New/
     ├── skill-json.png
     ├── skill-ai.png
     ├── skill-rag.png
-    └── skill-vscode.png
+    ├── skill-vscode.png
+    ├── 01-desktop.png
+    ├── 02-mobile.png
+    └── 03-dark-mode.png
+
 ```
 
 ## 10. 파일별 역할
@@ -214,6 +218,17 @@ G-ONG-Portfolio-New/
 단순히 화면을 구성하는 것에서 나아가 반응형 레이아웃, DOM 조작, 이벤트 처리, API 연동, 비동기 데이터 처리, 입력값 검증 및 사용자 경험 개선 방법을 학습했습니다.
 
 또한 기존에 학습한 프로젝트들을 하나의 포트폴리오로 정리하며 프로젝트를 구조화하고 소개하는 경험을 쌓았습니다.
+
+## 14. 화면 미리보기
+
+### Desktop
+![Desktop Preview](images/01-desktop.png)
+
+### Mobile
+![Mobile Preview](images/02-mobile.png)
+
+### Dark Mode
+![Dark Mode Preview](images/03-dark-mode.png)
 
 **Always Growing, Always Creating.**
 

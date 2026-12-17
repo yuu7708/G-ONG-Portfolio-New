@@ -56,8 +56,6 @@ if (themeToggle) {
         applyTheme();
     });
 }
-
-
  
 // ================================
 // 3. MOBILE HAMBURGER MENU
