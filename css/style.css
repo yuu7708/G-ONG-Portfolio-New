@@ -589,7 +589,7 @@ button {
 /* PROJECT GRID */
 .project-track {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     gap: 18px;
     padding: 7px 3px 22px;
 }
@@ -1514,4 +1514,17 @@ body.light-mode .contact {
     color: var(--gold-light);
     font-size: 14px;
     line-height: 1.6;
+}
+
+/* PROJECT GRID - SMALL SCREEN */
+@media (max-width: 600px) {
+    .projects .project-track {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .projects .project-card {
+        width: 100%;
+        min-width: 0;
+    }
 }
