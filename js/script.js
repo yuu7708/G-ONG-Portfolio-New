@@ -238,6 +238,7 @@ const githubRepos = document.getElementById('github-repos');
 const filterButtons = document.querySelectorAll('.filter-btn');
 const githubRetry = document.getElementById('githubRetry');
 
+
 // GitHub 저장소 카드 렌더링
 function renderRepositories() {
     if (!githubRepos) return;
@@ -249,25 +250,58 @@ function renderRepositories() {
         );
     });
 
-    const repoCards = filteredRepos.map(function (repo) {
-        return `
-            <a class="github-repo-card"
-                href="${repo.html_url}"
-                target="_blank"
-                rel="noopener noreferrer">
-                <h3>${repo.name}</h3>
-                ${repo.description ? `<p>${repo.description}</p>` : ''}
-                ${repo.language ? `<span>${repo.language}</span>` : ''}
-            </a>
-        `;
-    });
-
-    githubRepos.innerHTML = repoCards.join('');
+    // 기존 카드 초기화
+    githubRepos.replaceChildren();
 
     if (filteredRepos.length === 0) {
         githubRepos.textContent = '선택한 카테고리에 저장소가 없습니다.';
+        return;
     }
+
+    // 저장소 카드 생성
+    filteredRepos.forEach(function (repo) {
+        const card = document.createElement('a');
+        card.className = 'github-repo-card';
+
+        // GitHub 주소 검증
+        try {
+            const repoUrl = new URL(repo.html_url);
+
+            if (
+                repoUrl.protocol !== 'https:' ||
+                repoUrl.hostname !== 'github.com'
+            ) {
+                return;
+            }
+
+            card.href = repoUrl.href;
+        } catch (error) {
+            return;
+        }
+
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+
+        const title = document.createElement('h3');
+        title.textContent = repo.name || '이름 없는 저장소';
+        card.appendChild(title);
+
+        if (repo.description) {
+            const description = document.createElement('p');
+            description.textContent = repo.description;
+            card.appendChild(description);
+        }
+
+        if (repo.language) {
+            const language = document.createElement('span');
+            language.textContent = repo.language;
+            card.appendChild(language);
+        }
+
+        githubRepos.appendChild(card);
+    });
 }
+
 
 // GitHub API 데이터 불러오기
 async function loadRepositories() {
