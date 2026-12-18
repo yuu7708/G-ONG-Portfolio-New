@@ -186,6 +186,7 @@ const githubRetry = document.getElementById('githubRetry');
 
 
 
+
 // GitHub 저장소 카드 렌더링
 const renderRepositories = () => {
     if (!githubRepos) return;
@@ -200,6 +201,13 @@ const renderRepositories = () => {
     // 기존 카드 초기화
     githubRepos.replaceChildren();
 
+    // 저장소 데이터 자체가 없는 경우
+    if (STATE.repositories.length === 0) {
+        githubRepos.textContent = '표시할 프로젝트가 없습니다.';
+        return;
+    }
+
+    // 저장소는 있지만 선택한 카테고리에 해당하는 항목이 없는 경우
     if (filteredRepos.length === 0) {
         githubRepos.textContent = '선택한 카테고리에 저장소가 없습니다.';
         return;
@@ -260,7 +268,6 @@ const renderRepositories = () => {
         .filter((card) => card !== null)
         .forEach((card) => githubRepos.appendChild(card));
 };
-
 
 
 // GitHub API 데이터 불러오기

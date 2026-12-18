@@ -8,6 +8,8 @@
 
 
 :root {
+    color-scheme: only dark;
+
     /* COLOR */
     --bg: #08080d;
     --bg-soft: #100e19;
@@ -1063,7 +1065,7 @@ button {
 
 /* RESPONSIVE */
 
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
 
     .hero-tagline {
         white-space: normal;
@@ -1074,7 +1076,7 @@ button {
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
     .header {
         height: auto;
         min-height: 72px;
@@ -1210,6 +1212,8 @@ button {
 /* LIGHT MODE */
 
 body.light-mode {
+    color-scheme: only light;
+
     --bg: #f4f0eb;
     --bg-soft: #eee8e2;
     --card: #fff;
@@ -1275,13 +1279,12 @@ body.light-mode .skill-list span {
     background: #fff;
 }
 
-body.light-mode .github {
-    background: #e9e1ed;
-    color: #211b25;
+body.light-mode .skills-github {
+    color: var(--text);
 }
 
-body.light-mode .github > p:not(.section-label) {
-    color: #716875;
+body.light-mode .skills-github > p:not(.section-label) {
+    color: var(--muted);
 }
 
 body.light-mode .footer {
@@ -1386,7 +1389,7 @@ body.light-mode .contact {
 }
 
 /* MOBILE */
-@media (max-width: 760px) {
+@media (max-width: 768px) {
 
     .header {
         position: fixed;
@@ -1526,5 +1529,9 @@ body.light-mode .contact {
     .projects .project-card {
         width: 100%;
         min-width: 0;
+    }
+
+    .github-repos {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
