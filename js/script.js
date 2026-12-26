@@ -9,7 +9,10 @@
 // ================================
 
 const STATE = {
-    theme: localStorage.getItem('gong-theme') || 'dark',
+   theme: localStorage.getItem('gong-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'),
     repositories: [],
     selectedFilter: 'all',
     isLoading: false
@@ -44,6 +47,14 @@ function applyTheme() {
 
 // 페이지를 열 때 저장된 테마 적용
 applyTheme();
+// 시스템 테마 변경 감지
+window.matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change', (event) => {
+        if (!localStorage.getItem('gong-theme')) {
+            STATE.theme = event.matches ? 'dark' : 'light';
+            applyTheme();
+        }
+    });
 
 // 테마 버튼 클릭 이벤트
 if (themeToggle) {
@@ -468,7 +479,11 @@ if (typingText) {
         }
     }
 
-    typeFirstPart();
+       if (document.documentElement.classList.contains('intro-open')) {
+        document.addEventListener('gong:intro-finished', typeFirstPart, { once: true });
+    } else {
+        typeFirstPart();
+    }
 }
 
 // ================================

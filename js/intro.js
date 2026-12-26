@@ -19,6 +19,7 @@
  removeEventListener('resize',layout);
  host.close();host.remove();
  document.documentElement.classList.remove('intro-open');
+ document.dispatchEvent(new Event('gong:intro-finished'));
  if(!location.hash)window.scrollTo({top:0,behavior:'instant'});
  document.querySelector('header .logo')?.focus({preventScroll:true});
  }
