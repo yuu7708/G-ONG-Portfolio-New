@@ -1,4 +1,3 @@
-
 // ================================
 // G.ONG PORTFOLIO JAVASCRIPT
 // ================================
@@ -24,6 +23,7 @@ const STATE = {
 const themeToggle = document.getElementById('themeToggle');
 
 function applyTheme() {
+    document.documentElement.dataset.theme = STATE.theme;
     document.body.classList.toggle(
         'light-mode',
         STATE.theme === 'light'
@@ -165,11 +165,11 @@ const projectCards = document.querySelectorAll('.project-card');
 
 projectCards.forEach(function (card) {
     card.addEventListener('mouseenter', function () {
-        card.style.zIndex = '2';
+        card.classList.add('gong-hover');
     });
 
     card.addEventListener('mouseleave', function () {
-        card.style.zIndex = '1';
+        card.classList.remove('gong-hover');
     });
 });
 
@@ -200,6 +200,8 @@ const renderRepositories = () => {
 
     // 기존 카드 초기화
     githubRepos.replaceChildren();
+    document.getElementById('repoCount').textContent =
+        `공개 저장소 ${STATE.repositories.length}개 · 현재 표시 ${filteredRepos.length}개`;
 
     // 저장소 데이터 자체가 없는 경우
     if (STATE.repositories.length === 0) {
@@ -244,22 +246,33 @@ const renderRepositories = () => {
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
 
-        const title = document.createElement('h3');
+        card.innerHTML = `
+            <h3></h3>
+            <p></p>
+            <div class="repo-meta"></div>
+        `;
+        const title = card.querySelector('h3');
         title.textContent = name || '이름 없는 저장소';
-        card.appendChild(title);
 
-        if (description) {
-            const descriptionElement = document.createElement('p');
-            descriptionElement.textContent = description;
-            card.appendChild(descriptionElement);
+        const summaries = {
+            'Mission1-Web': 'Docker와 Nginx로 실행하는 웹 페이지',
+            'Mission2-Animal-Quiz': '직접 문제를 추가하고 최고 점수를 저장하는 동물 퀴즈',
+            'Mission3-Mini-NPU': '숫자 연산으로 도형 패턴을 구별하는 미니 NPU',
+            'Python-Git-2-1-Money-Manager': '수입과 지출을 기록하고 월별 예산을 관리하는 콘솔 가계부',
+            'G-ONG-Portfolio-New': '일식 인트로와 GitHub 연동을 담은 개인 포트폴리오'
+        };
+        const summary = card.querySelector('p');
+        summary.textContent = summaries[name] || description || 'GitHub에서 코드와 변경 기록 보기';
+        const meta = card.querySelector('.repo-meta');
+        const lang = document.createElement('span');
+        lang.textContent = language || '언어 미분류';
+        meta.append(lang);
+        if (repo.updated_at) {
+            const stamp = document.createElement('time');
+            stamp.dateTime = repo.updated_at;
+            stamp.textContent = '업데이트 ' + new Date(repo.updated_at).toLocaleDateString('ko-KR');
+            meta.append(stamp);
         }
-
-        if (language) {
-            const languageElement = document.createElement('span');
-            languageElement.textContent = language;
-            card.appendChild(languageElement);
-        }
-
         return card;
     });
 
@@ -267,10 +280,19 @@ const renderRepositories = () => {
     cards
         .filter((card) => card !== null)
         .forEach((card) => githubRepos.appendChild(card));
+    if (STATE.selectedFilter === 'all') {
+        const next = document.createElement('aside');
+        next.className = 'coming-next';
+        const heading = document.createElement('strong');
+        heading.textContent = 'More to Come.';
+        next.append(heading, '새로운 프로젝트를 완성할 때마다 이곳에 기록할게요.');
+        githubRepos.append(next);
+    }
 };
 
 
 // GitHub API 데이터 불러오기
+let loadedRepos=false;
 async function loadRepositories() {
     if (!githubRepos) return;
 
@@ -280,20 +302,39 @@ async function loadRepositories() {
         githubRetry.hidden = true;
     }
 
+    loadedRepos=false;
+    document.getElementById('repoCount').textContent='';
     githubRepos.innerHTML =
-        '<p class="github-loading" role="status">GitHub 저장소를 불러오는 중입니다...</p>';
+        '<p class="github-loading"  role="status">GitHub 저장소를 불러오는 중입니다...</p>';
 
     try {
         const response = await fetch(
-            'https://api.github.com/users/yuu7708/repos?sort=updated&per_page=100'
+        'https://api.github.com/users/yuu7708/repos?sort=updated&per_page=100'
         );
 
-        if (!response.ok) {
-            throw new Error('GitHub API 요청에 실패했습니다.');
-        }
+        if (response.status === 403 || response.status === 429) {
+    throw new Error('GitHub API 요청 제한 또는 접근 제한이 발생했습니다. 잠시 후 다시 시도해 주세요.');
+}
+
+if (!response.ok) {
+    throw new Error('GitHub API 요청에 실패했습니다.');
+}
 
         const repositories = await response.json();
+        let next = response;
+        let page = 1;
+        while ((next.headers.get('Link') || '').includes('rel="next"')) {
+            next = await fetch('https://api.github.com/users/yuu7708/repos?sort=updated&per_page=100&page=' + (++page));
+            if (next.status === 403 || next.status === 429) {
+    throw new Error('GitHub API 요청 제한 또는 접근 제한이 발생했습니다. 잠시 후 다시 시도해 주세요.');
+}
 
+if (!next.ok) {
+    throw new Error('GitHub API 요청에 실패했습니다.');
+}
+            repositories.push(...await next.json());
+        }
+        loadedRepos = true;
         STATE.repositories = repositories.map(function (repo) {
             const repoNameLower = repo.name.toLowerCase();
             const repoTopics = repo.topics || [];
@@ -337,8 +378,16 @@ async function loadRepositories() {
 
         STATE.isLoading = false;
 
-        githubRepos.innerHTML =
-            '<p class="github-error" role="alert">GitHub 저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';
+        const errorMessage = document.createElement('p');
+errorMessage.classList.add('github-error');
+errorMessage.setAttribute('role', 'alert');
+
+errorMessage.textContent =
+    error.message.startsWith('GitHub API')
+        ? error.message
+        : 'GitHub 저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+
+githubRepos.replaceChildren(errorMessage);
 
         if (githubRetry) {
             githubRetry.hidden = false;
@@ -356,6 +405,7 @@ filterButtons.forEach(function (button) {
         });
 
         button.classList.add('active');
+        if (!loadedRepos) return;
 
         renderRepositories();
     });
@@ -385,8 +435,8 @@ if (copyright) {
 const typingText = document.getElementById('typing-text');
 
 if (typingText) {
-    const firstMessage = 'Building Ideas Into ';
-    const secondMessage = 'Reality.';
+    const firstMessage = 'Learning, Growing, ';
+    const secondMessage = 'Creating.';
 
     let index = 0;
 
@@ -547,3 +597,65 @@ const sectionObserver = new IntersectionObserver(
 document.querySelectorAll('.section').forEach(function (section) {
     sectionObserver.observe(section);
 });
+
+/* GONG details v1 */
+;(() => {
+ const colors = new Map(Object.entries({Python:'#579bd2',HTML:'#ed704b',CSS:'#a186e8',JavaScript:'#e0bf48',TypeScript:'#398ad0',Dockerfile:'#32a5df'}));
+ const list = document.querySelector('#github-repos');
+ const seen = new WeakSet();
+ const enter = new IntersectionObserver(entries => {
+   let i = 0;
+   for(const {target,isIntersecting} of entries){
+     if(!isIntersecting) continue;
+     enter.unobserve(target);
+     target.classList.add(`gong-delay-${Math.min(i++,5)}`);
+     target.classList.add('gong-enter');
+   }
+ });
+ function watch(card){
+   if(seen.has(card)) return;
+   seen.add(card);
+   const label = card.querySelector('.repo-meta span');
+   if(label) {
+      const language = label.textContent.trim();
+      if(colors.has(language)) label.classList.add(`gong-lang-${language.toLowerCase()}`);
+    }
+   enter.observe(card);
+ }
+ document.querySelectorAll('.project-card').forEach(watch);
+ if(list){
+   const update = () => list.querySelectorAll('.github-repo-card').forEach(watch);
+   new MutationObserver(update).observe(list,{childList:true,subtree:true});
+   update();
+ }
+ const cat = document.querySelector('.about img.about-cat');
+ if(cat){
+   const frame = document.createElement('div');
+   frame.className = 'about-cat gong-rest';
+   cat.before(frame);
+   frame.append(cat);
+   const back = cat.cloneNode(false);
+   back.className = 'gong-back';
+   back.alt = '';
+   back.removeAttribute('id');
+   back.setAttribute('aria-hidden','true');
+   frame.append(back);
+ }
+ const line = document.createElement('progress');
+ line.max = 1;
+ line.value = 0;
+ line.className='gong-progress';
+ line.setAttribute('aria-hidden','true');
+ document.body.append(line);
+ let pending=false;
+ function draw(){
+   const range=document.documentElement.scrollHeight-innerHeight;
+   line.value = Math.max(0,Math.min(1,scrollY/Math.max(1,range)));
+   pending=false;
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ if(window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+ draw();
+})();

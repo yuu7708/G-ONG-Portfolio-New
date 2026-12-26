@@ -4,26 +4,26 @@
    LUXURY COSMIC DESIGN
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
 
 
 :root {
-    color-scheme: only dark;
+    color-scheme: only light;
 
-    /* COLOR */
-    --bg: #08080d;
-    --bg-soft: #100e19;
-    --card: #171421;
-    --text: #f8f3ef;
-    --muted: #b7afc0;
-    --gold: #d9b77e;
-    --gold-light: #f4d9ad;
-    --purple: #a77ce8;
-    --border: rgba(224, 190, 235, 0.2);
+    /* COLOR - LIGHT */
+    --bg: #f4f0eb;
+    --bg-soft: #eee8e2;
+    --card: #fff;
+    --text: #211b25;
+    --muted: #716875;
+    --gold: #987044;
+    --gold-light: #805c34;
+    --purple: #8e65dc;
+    --border: rgba(153, 114, 61, 0.25);
 
     /* FONT */
-    --font-main: 'DM Sans', sans-serif;
-    --font-heading: 'Playfair Display', serif;
+    --font-main: "DM Sans", sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
 
     /* SPACING */
     --space-xs: 8px;
@@ -36,6 +36,20 @@
     --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
+/* COLOR - DARK */
+[data-theme="dark"] {
+    color-scheme: only dark;
+
+    --bg: #07080b;
+    --bg-soft: #0c0d11;
+    --card: #121318;
+    --text: #faf5ec;
+    --muted: #bdbabe;
+    --gold: #d6b589;
+    --gold-light: #ead2ad;
+    --purple: #a77ce8;
+    --border: #ddc6a532;
+}
 * {
     margin: 0;
     padding: 0;
@@ -1065,7 +1079,9 @@ button {
 
 /* RESPONSIVE */
 
-@media (max-width: 1024px) {
+
+/* Mobile base; expand for wider screens */
+
 
     .hero-tagline {
         white-space: normal;
@@ -1074,9 +1090,15 @@ button {
     .nav {
         gap: 15px;
     }
+
+@media (min-width: 1024.01px) {
+.hero-tagline {white-space:nowrap;} .nav {gap:clamp(14px,2.8vw,40px);}
 }
 
-@media (max-width: 768px) {
+
+
+/* Mobile base; expand for wider screens */
+
     .header {
         height: auto;
         min-height: 72px;
@@ -1179,9 +1201,16 @@ button {
     .projects {
         padding-top: 30px;
     }
-}
 
-@media (max-width: 420px) {
+@media (min-width: 768.01px) {
+.header {height:76px;min-height:0;padding:0 4%;flex-wrap:nowrap;gap:normal;} .logo {font-size:25px;} .nav {order:0;width:auto;overflow-x:visible;padding:0;gap:15px;} .nav a {white-space:normal;font-size:13px;} .header-actions {gap:13px;} .github-btn {padding:8px 17px;} .hero {min-height:470px;height:min(48vw,540px);padding:105px 5% 65px;flex-direction:row;align-items:center;} .hero-content {width:46%;} .hero-logo {font-size:clamp(65px,8vw,112px);} .hero-tagline {font-size:clamp(21px,2.6vw,35px);} .hero-visual {position:absolute;width:58%;height:100%;right:1%;top:0;margin-top:0;} .hero-cats {width:min(100%,820px);height:auto;} .hero-bottom {left:5%;right:5%;font-size:10px;gap:normal;} .projects-heading {align-items:flex-end;gap:normal;} .project-arrow {width:43px;height:43px;} .about-skills-layout {grid-template-columns:1fr 1fr;gap:35px;padding:40px 5% 65px;} .about,.skills {padding:25px 20px;} .section {padding:80px 5%;} .projects {padding-top:28px;}
+}
+@media (min-width: 1024.01px) {.nav {gap:clamp(14px,2.8vw,40px);}}
+
+
+
+/* Mobile base; expand for wider screens */
+
     .header-actions {
         margin-left: auto;
     }
@@ -1207,7 +1236,12 @@ button {
         right: 18px;
         bottom: 18px;
     }
+
+@media (min-width: 420.01px) {
+.header-actions {margin-left:0;} .hero {min-height:700px;} .hero-bottom {flex-direction:row;gap:10px;} .projects-heading {flex-direction:row;} .project-controls {align-self:auto;} .scroll-top {right:28px;bottom:28px;}
 }
+@media (min-width: 768.01px) {.hero {min-height:470px;} .hero-bottom {gap:normal;}}
+
 
 /* LIGHT MODE */
 
@@ -1366,13 +1400,19 @@ body.light-mode .contact {
     margin: 40px 0 0 auto;
 }
 
-@media (max-width: 768px) {
+
+/* Mobile base; expand for wider screens */
+
     .about-cat {
         width: 550px;
         max-width: 95%;
         margin: 43px auto 0;
     }
+
+@media (min-width: 768.01px) {
+.about-cat {width:910px;max-width:100%;margin:40px 0 0 auto;}
 }
+
 
 /* ================================
    MOBILE HAMBURGER MENU
@@ -1389,7 +1429,9 @@ body.light-mode .contact {
 }
 
 /* MOBILE */
-@media (max-width: 768px) {
+
+/* Mobile base; expand for wider screens */
+
 
     .header {
         position: fixed;
@@ -1419,7 +1461,12 @@ body.light-mode .contact {
     .nav.active {
         display: flex;
     }
+
+@media (min-width: 768.01px) {
+.header {flex-wrap:nowrap;} .menu-toggle {display:none;order:0;} .header-actions {order:0;} .nav {display:flex;order:0;width:auto;flex-direction:row;align-items:center;gap:15px;padding:0;background:transparent;} .nav.active {display:flex;}
 }
+@media (min-width: 1024.01px) {.nav {gap:clamp(14px,2.8vw,40px);}}
+
 
 /* ================================
    GITHUB LOADING / ERROR / RETRY
@@ -1520,7 +1567,9 @@ body.light-mode .contact {
 }
 
 /* PROJECT GRID - SMALL SCREEN */
-@media (max-width: 600px) {
+
+/* Mobile base; expand for wider screens */
+
     .projects .project-track {
         grid-template-columns: minmax(0, 1fr);
         width: 100%;
@@ -1534,4 +1583,314 @@ body.light-mode .contact {
     .github-repos {
         grid-template-columns: minmax(0, 1fr);
     }
+
+@media (min-width: 600.01px) {
+.projects .project-track {grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));width:auto;} .projects .project-card {width:auto;min-width:0;} .github-repos {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* G.ONG — 고양이 사진 경계와 입장 효과 */
+.hero .hero-cats {
+  background: radial-gradient(ellipse closest-side, #9461be33, transparent),
+              radial-gradient(ellipse 36% 48% at 35% 58%, #eab7821a, transparent);
+  animation: gongCatsIn 1.3s ease-out both;
+}
+.hero .hero-cats-image {
+  filter: none;
+  --edges: linear-gradient(to right,transparent,#000 20%,#000 79%,transparent),
+           linear-gradient(to bottom,transparent,#000 13%,#000 81%,transparent);
+  -webkit-mask-image: var(--edges);
+  mask-image: var(--edges);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+html.intro-open .hero .hero-cats { animation: none; opacity: 0; }
+@keyframes gongCatsIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-cats { animation: none; }
+}
+
+/* G.ONG — 일식 인트로와 연결되는 색상과 서체 */
+
+body:not(.light-mode) .header {background: rgba(7,8,11,.94)}
+.logo,.footer-logo,.section h2,.skills-github h3 {
+    font-family:var(--font-heading);
+    font-weight:400;
+    letter-spacing:.02em;
+}
+.logo,.footer-logo,.logo:first-letter,.footer-logo:first-letter {color:var(--text)}
+.logo span,.footer-logo span,.hero-logo span {color:var(--gold)}
+.nav a {letter-spacing:.045em}
+.nav a::after {background:var(--gold)}
+body:not(.light-mode) .hero {
+    background:radial-gradient(ellipse at 74% 55%,#8061a222,transparent 48%),
+               radial-gradient(ellipse at 24% 70%,#d2a05b10,transparent 44%),var(--bg);
+}
+.hero .hero-logo {
+    font-family:var(--font-heading);
+    font-weight:400;
+    letter-spacing:.035em;
+    background-image:linear-gradient(110deg,#e0c6a3,#fffaf0 22%,#f4ede1 42%,#dac09d 63%,#fffaf3 82%,#ead4b7);
+    filter:drop-shadow(0 0 14px #e4c09220);
+    animation-duration:10s;
+}
+.hero-label,.section-label,.project-category {color:var(--gold);letter-spacing:.2em}
+.hero .hero-tagline {font-weight:500;font-size:clamp(19px,2.15vw,32px)}
+.hero #typing-text {color:var(--text)}
+.hero #typing-text .reality-highlight,.hero .typing-cursor {color:var(--gold)!important}
+.hero-description,.about .section-description,.contact p {word-break:keep-all;line-height:1.9}
+.hero-description {font-size:clamp(14px,1.1vw,17px);color:var(--muted)}
+.hero .primary-btn,.skills-github > a,.contact-form button[type=submit] {
+    display:inline-flex;align-items:center;justify-content:flex-start;gap:18px;
+    background:none;border:none;box-shadow:none;border-radius:0;
+    color:var(--text);padding:10px 0;min-height:44px;width:fit-content;
+    letter-spacing:.16em;font-size:13px;text-transform:uppercase;font-weight:500;
+}
+.hero .primary-btn::after,.skills-github > a::after,.contact-form button[type=submit]::after {
+    content:"";height:1px;width:clamp(46px,6vw,98px);background:var(--gold);
+    transform-origin:left;transition:transform .35s;
+}
+.hero .primary-btn:hover::after,.skills-github > a:hover::after,.contact-form button:hover::after {transform:scaleX(1.18)}
+body:not(.light-mode) :is(.projects,.about-skills-layout,.skills-github,.footer) {background:var(--bg)}
+body:not(.light-mode) :is(.project-card,.github-repo-card,.skill-item,.contact-form input,.contact-form textarea) {
+    background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;
+}
+body:not(.light-mode) .contact {background:radial-gradient(ellipse at top,#211c1a,transparent 68%),var(--bg)}
+.section h2 span,.skills-github h3 span,.contact h2 span,.project-link,.github-repo-card span {color:var(--gold)}
+.project-card::after {background:linear-gradient(110deg,transparent,#fff2da09,transparent)}
+:is(.project-card,.github-repo-card,.skill-item):hover {box-shadow:0 10px 32px #d6b58912;border-color:var(--gold)!important}
+.filter-btn.active,.filter-btn:hover {background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.contact-form :is(input,textarea):focus {outline:1px solid var(--gold);outline-offset:2px}
+body.light-mode .hero .hero-logo {background:none;color:#463124;filter:none}
+body.light-mode .hero-logo span {color:#875e31}
+
+/* Mobile base; expand for wider screens */
+
+    .hero .hero-tagline {font-size:clamp(16px,5vw,24px)}
+    .hero .hero-logo {font-size:min(17vw,84px)}
+    .hero-description {max-width:35em;margin-inline:auto}
+
+@media (min-width: 768.01px) {
+.hero .hero-tagline {font-size:clamp(19px,2.15vw,32px);} .hero .hero-logo {font-size:clamp(65px,8vw,112px);} .hero-description {max-width:none;margin-inline:0;}
+}
+
+@media(prefers-reduced-motion:reduce){.hero .hero-logo,.typing-cursor {animation:none}}
+.contact,.contact-form label {color:var(--text)}
+.contact .section-label {color:var(--gold)}
+.contact > p:not(.section-label),.contact-form :is(input,textarea)::placeholder {color:var(--muted)}
+.contact-form label {font-size:14px}
+.contact-form button[type=submit]{align-self:center}
+body.light-mode .contact-form :is(input,textarea)::placeholder{color:#655c66}
+
+/* 작품 갤러리와 저장소 목록 */
+.project-card h3 {font-size:19px}
+.project-card > p:not(.project-category),.about .section-description {font-size:15px;line-height:1.8;word-break:keep-all}
+.project-card .project-category {letter-spacing:.06em;font-size:11px}
+.project-category small {display:block;font:500 13px var(--font-main);margin:7px 0;color:var(--text)}
+.project-tags,.project-link {font-size:13px}
+#github,#skills,#about,#projects,#contact {scroll-margin-top:8px}
+#repoCount {font-size:14px;color:var(--gold);margin:12px 0}
+.github-repos {align-items:stretch}
+.github-repos .github-repo-card,.coming-next {display:flex;flex-direction:column;gap:9px;padding:19px;text-align:left}
+.github-repos .github-repo-card h3 {font:600 17px var(--font-main);margin:0;color:var(--text)}
+.github-repos .github-repo-card p,.coming-next {font-size:14px;line-height:1.65;color:var(--muted);margin:0;word-break:keep-all}
+.repo-meta {display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:auto;color:var(--muted);font-size:13px}
+.repo-meta span {font-size:13px}
+.coming-next {border:1px dashed var(--gold);border-radius:12px;justify-content:center}
+.coming-next strong {font:26px var(--font-heading);color:var(--gold-light)}
+.skill-groups {display:grid;grid-template-columns:3fr 1fr;gap:20px 12px;margin-top:24px}
+.skill-groups>div:nth-child(n/**/+3){grid-column:1/-1}
+.skill-groups h3 {font:500 14px var(--font-main);color:var(--text)}
+.skill-groups .skill-list {display:flex;gap:7px;margin-top:9px}
+.skill-groups .skill-item {flex:1;min-width:0;padding:10px 2px}
+.skill-groups .skill-item img {width:min(100%,58px);height:auto;aspect-ratio:1}
+.skill-groups .skill-item span {color:var(--text);font-size:13px;overflow-wrap:anywhere;max-width:100%}
+body.light-mode .skill-groups .skill-item {background:#fff;border-color:#d7cabe}
+body.light-mode .skill-groups .skill-item span,body.light-mode .skill-groups h3 {color:#27232b!important}
+body.light-mode .github-repo-card {background:#fff;color:#27232b}
+body.light-mode .about .section-description,body.light-mode .github-repo-card p,body.light-mode .coming-next {color:#524b53}
+
+/* Mobile base; expand for wider screens */
+.about-skills-layout{grid-template-columns:1fr}.skill-groups{max-width:620px}.about-cat{max-width:460px;width:100%;margin-inline:auto}
+@media (min-width: 1024.01px) {
+.about-skills-layout {grid-template-columns:1fr 1fr;} .skill-groups {max-width:none;} .about-cat {max-width:100%;width:910px;margin-inline:0;} .about-cat {margin-left:auto;}
+}
+
+
+/* Mobile base; expand for wider screens */
+.skill-groups{grid-template-columns:minmax(0,1fr)}.skill-groups>div:nth-child(2) .skill-item{max-width:32%}.skill-groups .skill-item span{font-size:12px}.github-repos{grid-template-columns:1fr}
+@media (min-width: 560.01px) {
+.skill-groups {grid-template-columns:3fr 1fr;} .skill-groups>div:nth-child(2) .skill-item {max-width:none;} .skill-groups .skill-item span {font-size:13px;} .github-repos {grid-template-columns:1fr;}
+}
+@media (min-width: 600.01px) {.github-repos {grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* About Me 고양이 이미지 경계 처리 */
+.about-cat {
+    -webkit-mask-image:
+        linear-gradient(to right,
+            transparent, black 15%, black 85%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 10%, black 80%, transparent);
+    mask-image:
+        linear-gradient(to right,
+            transparent, black 15%, black 85%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 10%, black 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+/* G.ONG — Eclipse Background */
+.hero-sparkles,
+.hero::before {
+    display: none !important;
+}
+
+.hero .orbit {
+    display: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 75% 48%,
+            rgba(255, 242, 218, 0.35),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 68% 60%,
+            rgba(220, 225, 255, 0.06),
+            transparent 48%
+        );
+    filter: blur(45px);
+    animation: eclipseBreath 3s ease-in-out infinite alternate;
+}
+
+@keyframes eclipseBreath {
+    0% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0.55;
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::after {
+        animation: none;
+    }
+}
+/* GONG details v1 */
+.projects .project-card {transition:transform .38s ease,box-shadow .4s,border-color .4s}
+.projects .project-image img {transition:scale .65s ease}
+.projects .project-card:is(:hover,:focus-within){
+ transform:translateY(-4px);border-color:#dcc098!important;
+ box-shadow:0 10px 28px #ba935121,inset 0 0 12px #dcb97909
+}
+.projects .project-card:is(:hover,:focus-within) .project-image img {scale:1.035}
+.github-repos .github-repo-card h3 {display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.github-repo-card h3::after {content:"↗";color:var(--gold);transition:translate .3s}
+.github-repo-card:is(:hover,:focus-visible) h3::after {translate:2px -2px}
+.repo-meta span::before {content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--lang-color,#999)}
+@keyframes gongEnter {from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.gong-enter:not(:focus-within) {animation:gongEnter .55s ease-out var(--wait,0ms) backwards}
+.about .gong-rest {position:relative;-webkit-mask-image:none;mask-image:none}
+.about .gong-rest img {display:block;width:100%;max-width:100%;margin:0}
+.about .gong-rest .gong-back {
+ position:absolute;inset:0;pointer-events:none;
+ --patch:radial-gradient(ellipse 13% 7% at 25% 63%,black 28%,transparent 100%);
+ -webkit-mask-image:var(--patch);mask-image:var(--patch);
+ animation:gongSleep 5.6s ease-in-out infinite
+}
+@keyframes gongSleep {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-1.5%);
+    }
+    85% {
+        transform: translateY(0);
+    }
+}
+.gong-progress {position:fixed;inset:0 0 auto;height:2px;z-index:1001;pointer-events:none;
+ background:linear-gradient(90deg,#ac8756,#f3d9ae);transform-origin:left;transform:scaleX(0)}
+.light-mode .gong-progress {background:#97642e}
+.intro-open .gong-progress {display:none}
+@media(prefers-reduced-motion:reduce){
+ .gong-enter:not(:focus-within),.about .gong-rest .gong-back {animation:none}
+ .about .gong-rest .gong-back {display:none}
+ .projects .project-card:is(:hover,:focus-within),.projects .project-card:is(:hover,:focus-within) .project-image img,.github-repo-card h3::after,.section {transform:none;scale:none;translate:none;transition:none}
+}
+
+
+html.intro-open,html.intro-open body{overflow:hidden!important}dialog[aria-label="G.ONG 인트로"]::backdrop{background:transparent}
+
+.eclipse-dialog {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent}
+
+/* G.ONG: class-based effects */
+.project-card { z-index: 1; }
+.project-card.gong-hover { z-index: 2; }
+
+.gong-delay-0 { --wait: 0ms; }
+.gong-delay-1 { --wait: 75ms; }
+.gong-delay-2 { --wait: 150ms; }
+.gong-delay-3 { --wait: 225ms; }
+.gong-delay-4 { --wait: 300ms; }
+.gong-delay-5 { --wait: 375ms; }
+
+.gong-lang-python { --lang-color: #579bd2; }
+.gong-lang-html { --lang-color: #ed704b; }
+.gong-lang-css { --lang-color: #a186e8; }
+.gong-lang-javascript { --lang-color: #e0bf48; }
+.gong-lang-typescript { --lang-color: #398ad0; }
+.gong-lang-dockerfile { --lang-color: #32a5df; }
+
+progress.gong-progress {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    border: 0;
+    background: transparent;
+    transform: none;
+}
+
+progress.gong-progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+progress.gong-progress::-webkit-progress-value {
+    background: linear-gradient(90deg,#ac8756,#f3d9ae);
+}
+
+progress.gong-progress::-moz-progress-bar {
+    background: linear-gradient(90deg,#ac8756,#f3d9ae);
+}
+
+.light-mode progress.gong-progress {
+    background: transparent;
+}
+
+.light-mode progress.gong-progress::-webkit-progress-value {
+    background: #97642e;
+}
+
+.light-mode progress.gong-progress::-moz-progress-bar {
+    background: #97642e;
 }
